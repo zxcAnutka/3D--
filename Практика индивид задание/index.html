@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Системный блок - 3D-модель</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+</head>
+<body>
+
+  <header class="header">
+    <h1>Системный блок</h1>
+    <p class="subtitle">
+      Корпус персонального компьютера. Габариты: 20 × 42 × 45 см.
+      Основной корпус 20 × 40 × 43 см, передняя панель 20 × 2 × 43 см.
+      Цвета: чёрный, графитовый.
+    </p>
+  </header>
+
+  <main class="layout">
+
+    <section class="card photo-card">
+      <h2>Исходное фото</h2>
+      <img src="images/photo.png" alt="Исходное фото системного блока" />
+    </section>
+
+    <section class="card model-card">
+      <h2>3D-модель</h2>
+
+      <model-viewer
+        id="viewer"
+        src="models/object.glb"
+        alt="3D-модель системного блока"
+        camera-controls
+        touch-action="pan-y"
+        auto-rotate
+        shadow-intensity="1"
+        exposure="1"
+        environment-image="neutral"
+        camera-orbit="45deg 65deg 2m"
+        min-camera-orbit="auto auto 0.5m"
+        max-camera-orbit="auto auto 5m"
+        poster="images/photo.png">
+
+        <button class="hotspot" slot="hotspot-1" data-position="10 43 20" data-normal="0 1 0"></button>
+        <div class="annotation" slot="hotspot-1">Верхняя крышка</div>
+
+        <button class="hotspot" slot="hotspot-2" data-position="10 21 42" data-normal="0 0 1"></button>
+        <div class="annotation" slot="hotspot-2">Передняя панель</div>
+
+        <button class="hotspot" slot="hotspot-3" data-position="14 38 42" data-normal="0 0 1"></button>
+        <div class="annotation" slot="hotspot-3">Кнопка питания</div>
+
+      </model-viewer>
+
+      <div class="controls">
+        <button id="toggleRotate" class="btn">⏸ Остановить вращение</button>
+        <button id="resetView" class="btn btn-secondary">⟲ Сбросить ракурс</button>
+      </div>
+
+      <div class="views">
+        <button class="btn btn-ghost" data-orbit="0deg 75deg 2m">Спереди</button>
+        <button class="btn btn-ghost" data-orbit="90deg 75deg 2m">Сбоку</button>
+        <button class="btn btn-ghost" data-orbit="0deg 5deg 2m">Сверху</button>
+      </div>
+
+      <p class="hint">Вращение - зажать ЛКМ и вести. Масштаб - колесо мыши.</p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Практика · 3D-моделирование · Blockbench + Model Viewer</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
